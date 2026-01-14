@@ -1,0 +1,142 @@
+{
+  "material": {
+    "_comment": "要生长的晶体材料名称, 如'CrGeTe3'等",
+    "value": "CrSiTe3"
+  },
+  "method": {
+    "_comment": "晶体材料生长方法，如'Flux'、'Self-flux'、'Bridgeman'等",
+    "value": "Flux"
+  },
+  "Steps": {
+    "_comment": "晶体生长的流程步骤",
+    "Step1": {
+      "_comment": "原料准备的步骤",
+      "step_name": {
+        "_comment": "流程名称，固定为'Precursor Preparation'",
+        "value": "Precursor Preparation"
+      },
+      "precursors": {
+        "_comment": "依次列出所有初始原料的名称、纯度、性状和来源信息",
+        "elements": [
+          {
+            "name": "Cr",
+            "purity": "99.995%",
+            "form": "powder",
+            "source": "Aldrich"
+          },
+          {
+            "name": "Si",
+            "purity": "99.99%",
+            "form": "blocks",
+            "source": "Aladdin"
+          },
+          {
+            "name": "Te",
+            "purity": "99.99%",
+            "form": "blocks",
+            "source": "Aladdin"
+          }
+        ],
+        "molar_ratio": {
+          "_comment": "列出初始原料的摩尔配比信息",
+          "value": "Cr:Si:Te = 1:2:6"
+        },
+        "flux_info": {
+          "_comment": "列出助熔剂信息（如有）",
+          "description": "mixture of Si and Te in the molar ratio of Si:Te = 1:3"
+        }
+      },
+      "seeds": {
+        "_comment": "判断是否有加入籽晶（如有，请列出）",
+        "value": ""
+      }
+    },
+    "Step2": {
+      "Step_name": {
+        "_comment": "流程名称，固定为'Precursor Preparation'",
+        "value": "Loading and Sealing"
+      },
+      "loading_container": {
+        "_comment": "装填原料的容器，如'氧化铝坩埚'、'石英管'等",
+        "value": "Alumina crucible"
+      },
+      "container_Size": {
+        "_comment": "列出装填原料的容器的尺寸，（如有）",
+        "value": ""
+      },
+      "loading_envoriment": {
+        "_comment": "装填原料的环境，如有请列出，如'手套箱'等",
+        "value": ""
+      },
+      "sealing_details": {
+        "_comment": "描述真空密封操作",
+        "description": "Vacuum-sealed quartz tube"
+      },
+      "sealing_pressure": {
+        "_comment": "列出密封的真空度（如有）",
+        "description": ""
+      }
+    },
+    "Step3": {
+      "_comment": "流程名称，固定为'Thermal Processing'",
+      "Step_name": "Thermal Processing",
+      "Furnace_type": {
+        "_comment": "列出材料生长所用的高温炉设备类型（如有），如'two zone furnace'",
+        "value": ""
+      },
+      "temperature_profile": {
+        "heating_up": {
+          "_comment": "列出升温过程的参数",
+          "rate": "",
+          "target_temp": "1150°C",
+          "duration": "15 hrs"
+        },
+        "soak_high": {
+          "_comment": "列出高温段保温过程的参数",
+          "temperature": "1150°C",
+          "duration": "20 hrs"
+        },
+        "cooling_down": {
+          "_comment": "列出降温过程的参数",
+          "rate": "1.5°C/h",
+          "target_temp": "800°C",
+          "duration": "233 hrs"
+        },
+        "soak_low": {
+          "_comment": "列出低温段保温过程的参数",
+          "temperature": "800°C",
+          "duration": ">5 hrs"
+        }
+      }
+    },
+    "Step4": {
+      "Step_name": {
+        "_comment": "流程名称，固定为'Crystal Harvesting'",
+        "value": "Crystal Harvesting"
+      },
+      "Speration": {
+        "_comment": "列出晶体和助熔剂的分离方法（如有）",
+        "Method":{
+          "_comment": "分离方法",
+          "value": "Centrifugation"
+        },
+        "centrifugation_temperature": {
+          "_comment": "列出离心的温度条件（如有）",
+          "value": "800°C"
+      },
+      "further_treatment": {
+        "_comment": "晶体的进一步处理（如有）",
+        "temperature": "",
+        "duration": "",
+        "environment": "",
+        "apparatus": ""
+      },
+      "crystal_info": {
+        "_comment": "产物晶体的尺寸、质量等信息描述",
+        "crystal_size": "",
+        "surface_quality": "Black crystals with shining surface"
+      }
+    }
+  }
+}
+}
