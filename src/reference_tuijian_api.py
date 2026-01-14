@@ -16,8 +16,8 @@ import logging
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List, Optional, Tuple
 
-from api import get_chat_response, get_embedding
-from retrieval import (
+from reference_api import get_chat_response, get_embedding
+from reference_retrieval import (
     DB_PATH,
     Record,
     evidence_from_records,
@@ -30,6 +30,7 @@ from retrieval import (
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
 )
 
 # Load corpus once at import time.
@@ -39,6 +40,7 @@ CORPUS: List[Record] = load_corpus(DB_PATH)
 def parse_user_intent(user_query: str) -> Dict[str, Any]:
     """Use LLM to parse intent; fall back to a lightweight default on failure."""
     system_prompt = "你是一个检索意图解析器，只输出紧凑JSON。"
+    # NOTE：如要扩展换材料，这个意图解析json需要修改
     user_prompt = f"""
 将用户需求转为JSON，不要解释。字段：
 filters.hard.产物: 若提到具体产物（如 AlN）填入字符串，否则 null
@@ -106,7 +108,7 @@ def build_reasoning_prompt(
             f"[{idx}] ID:{item.get('id')} | 原始膜厚: {item.get('原始膜厚')} "
             f"| 原始时间: {item.get('原始时间')} | 原始电源: {item.get('原始电源')} "
             f"| 目的: {item.get('目的')}"
-        )
+        ) #NOTE: evidence做好适配
 
     return f"""
 你是材料工艺参数推荐专家，必须遵循“原始数据优先，数值仅做辅助”。
@@ -134,14 +136,14 @@ def build_reasoning_prompt(
    - "厚度目标nm": 目标膜厚（nm）
    - "trace": {{"evidence_ids": [编号...], "notes": "简要风险提示或理由"}}
 4) 不要输出多余文本或 markdown 代码块。
-"""
+""" #NOTE: 推荐的内容，要做修改
 
 
 def recommend(user_query: str) -> Dict[str, Any]:
     logging.info("Phase 1: 解析用户意图")
     intent = parse_user_intent(user_query)
     filters = intent.get("filters", {})
-    query_for_vec = filters.get("soft_vector") or user_query
+    query_for_vec = filters.get("soft_vector") or user_query # 在这里生成用于检索的query
 
     logging.info("Phase 2: 生成向量召回 embedding")
     query_embedding = get_embedding(query_for_vec)

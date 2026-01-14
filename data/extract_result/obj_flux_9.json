@@ -1,0 +1,333 @@
+[
+  {
+    "entry_meta": {
+      "doi": "10.1016/j.jcrysgro.2016.04.047",
+      "title": "Utilization of mechanical alloying method for flux growth of single crystalline BaFe2(As1−xPx)2"
+    },
+    "material": {
+      "_comment": "要生长的晶体材料名称, 如'CrGeTe3'等",
+      "value": "BaFe2(As1−xPx)2"
+    },
+    "method": {
+      "_comment": "晶体材料生长方法，如'Flux'、'Self-flux'、'Bridgeman'等",
+      "value": "Flux"
+    },
+    "objective": {
+      "_comment": "基于整篇文献总结的材料制备目标，要包括晶体生长的目标性质，比如具体的元素比例、晶体结构、迁移率、热力学稳定性、压电、居里温度等",
+      "value": "利用机械合金化方法在室温快速制备 Ba–Fe–As–P 预制体（BaFe2(As1−xPx)2 + Ba-(As,P) 助熔剂），并用该预制体通过 Ba-(As,P) 助熔剂熔剂法生长出高质量、大尺寸（最高约 5 mm × 5 mm × 0.1 mm）、在 0 < xact < 1 范围内成分可控的 BaFe2(As1−xPx)2 单晶，其结构和超导/磁性转变温度等物性与传统两步固相反应+熔剂法制备的单晶相当。",
+      "source_text": "Mechanical alloying method has been employed to prepare the Ba-Fe-As-P precursors, necessary for the Ba-(As,P) flux growth of the single crystalline BaFe2(As1−xPx)2. By alloying constituent elementals mechanically, the Ba-(As,P) precursors are successfully formed at the room temperature within one hour, significantly reducing preparation time. Using the mechanically alloyed precursors, we have grown single crystals of BaFe2(As1−xPx)2 with the sizes up to 5 mm × 5 mm × 0.1 mm.\n\nFor this method, the precursors, Ba2As3, Ba2P3, FeAs and FeP, are first prepared by the low-temperature solid-state reaction, in order to avoid explosions due to the high vapor pressure of the elemental P. Only after obtaining precursors, the high-temperature flux growth may be performed. The low-temperature solid-state reaction and the two-step heat treatment are time-consuming, and hence an efficient method to prepare the precursors has been highly desired to reduce total duration of the sample preparation.\n\nIn summary, we have used the mechanical alloying method to prepare the precursors for the flux growth of BaFe2(As1−xPx)2 single crystals. The precursors were successfully obtained at the room temperature within an hour. Using the mechanically alloyed precursors, the single crystals were grown with the sizes up to 5 mm × 5 mm × 0.1 mm in the P concentration range 0 < xact < 1. The x-ray diffraction, magnetic susceptibility and electrical resistivity measurements show that the obtained crystals are of the same quality as the crystals obtained in the standard manner [15]."
+    },
+    "Steps": {
+      "_comment": "晶体生长的流程步骤",
+      "Step1": {
+        "_comment": "原料准备的步骤",
+        "step_name": {
+          "_comment": "流程名称，固定为'Precursor Preparation'",
+          "value": "Precursor Preparation"
+        },
+        "precursors": {
+          "_comment": "依次列出所有初始原料的名称、纯度、性状和来源信息",
+          "elements": [
+            {
+              "name": "Ba",
+              "purity": "99.9%",
+              "form": "Not specified",
+              "source": "Not specified"
+            },
+            {
+              "name": "Fe",
+              "purity": "99.9%",
+              "form": "Not specified",
+              "source": "Not specified"
+            },
+            {
+              "name": "As",
+              "purity": "99.9999%",
+              "form": "Not specified",
+              "source": "Not specified"
+            },
+            {
+              "name": "P",
+              "purity": "99.9999%",
+              "form": "Not specified",
+              "source": "Not specified"
+            }
+          ],
+          "molar_ratio": {
+            "_comment": "列出初始原料的摩尔配比信息",
+            "value": "Ba:Fe:As:P = 6 : 1 : 10(1 − x_nom) : 10 x_nom",
+            "source_text": "For the preparation of the precursors, starting elemental materials with the molar ratio [15] Ba:Fe:As:P = 6:1:10(1−xnom):10xnom were loaded in the stainless steel pot (30 mm diameter, 35 mm height) with eight 10 mm diameter stainless steel balls. xnom stands for the nominal ratio of P to As."
+          },
+          "flux_info": {
+            "_comment": "列出助熔剂信息（如有）",
+            "description": "Self-flux of Ba-(As,P) generated from the same Ba–Fe–As–P elemental mixture; precursors for the flux growth are BaFe2(As1−xPx)2 + Ba-(As,P) flux obtained via room-temperature mechanical alloying.",
+            "source_text": "In this study, we have employed the mechanical alloying method for the preparation of the phosphorus doped BaFe2(As1−xPx)2. The precursors for the flux growth [i.e., BaFe2(As1−xPx)2 + Ba-(As,P) flux] were successfully obtained at the room temperature in a single mechanical alloying run within an hour. The precursors were used for the subsequent flux growth, and single crystals were successfully grown with the sizes up to 5 mm × 5 mm × 0.1 mm."
+          }
+        },
+        "seeds": {
+          "_comment": "判断是否有加入籽晶（如有，请列出）",
+          "value": "Not specified",
+          "source_text": "The grown single crystals were mechanically removed from the flux. (No seed crystals are mentioned anywhere in the paper.)"
+        }
+      },
+      "Step2": {
+        "Step_name": {
+          "_comment": "流程名称，固定为'Precursor Preparation'",
+          "value": "Loading and Sealing"
+        },
+        "loading_container": {
+          "_comment": "装填原料的容器，如'氧化铝坩埚'、'石英管'等",
+          "value": "Al2O3 crucible placed inside a quartz tube",
+          "source_text": "Resulting precursors were then loaded in an Al2O3 crucible, sealed in a quartz tube with inert Ar gas of the pressure being 0.25 atm at the room temperature."
+        },
+        "container_Size": {
+          "_comment": "列出装填原料的容器的尺寸，（如有）",
+          "value": "Not specified",
+          "source_text": "Resulting precursors were then loaded in an Al2O3 crucible, sealed in a quartz tube with inert Ar gas of the pressure being 0.25 atm at the room temperature. (No size of crucible or tube is given.)"
+        },
+        "loading_envoriment": {
+          "_comment": "装填原料的环境，如有请列出，如'手套箱'等",
+          "value": "Ar-filled glove box (O2 ≈ 1 ppm)",
+          "source_text": "All the sample preparation procedures were performed in the glove box filled with the inert Ar gas with the oxygen concentration of about 1 ppm."
+        },
+        "sealing_details": {
+          "_comment": "描述真空密封操作",
+          "description": "Quartz tube sealed with inert Ar gas at 0.25 atm at room temperature (not vacuum).",
+          "source_text": "Resulting precursors were then loaded in an Al2O3 crucible, sealed in a quartz tube with inert Ar gas of the pressure being 0.25 atm at the room temperature."
+        },
+        "sealing_pressure": {
+          "_comment": "列出密封的真空度（如有）",
+          "description": "0.25 atm Ar at room temperature (positive pressure, not vacuum).",
+          "source_text": "sealed in a quartz tube with inert Ar gas of the pressure being 0.25 atm at the room temperature."
+        }
+      },
+      "Step3": {
+        "_comment": "流程名称，固定为'Thermal Processing'",
+        "Step_name": "Thermal Processing",
+        "Furnace_type": {
+          "_comment": "列出材料生长所用的高温炉设备类型（如有），如'two zone furnace'",
+          "value": "Not specified",
+          "source_text": "The tube was heated up to 1423 K for 24 h, kept at the temperature for 3 h, and then slowly cooled down to 1173 K with the cooling rate of 1 K/h. (Type of furnace is not specified.)"
+        },
+        "temperature_profile": {
+          "heating_up": {
+            "_comment": "列出升温过程的参数",
+            "rate": "Not specified",
+            "target_temp": "1423 K",
+            "duration": "24 h",
+            "source_text": "The tube was heated up to 1423 K for 24 h, kept at the temperature for 3 h, and then slowly cooled down to 1173 K with the cooling rate of 1 K/h."
+          },
+          "soak_high": {
+            "_comment": "列出高温段保温过程的参数",
+            "temperature": "1423 K",
+            "duration": "3 h",
+            "source_text": "The tube was heated up to 1423 K for 24 h, kept at the temperature for 3 h, and then slowly cooled down to 1173 K with the cooling rate of 1 K/h."
+          },
+          "cooling_down": {
+            "_comment": "列出降温过程的参数",
+            "rate": "1 K/h",
+            "target_temp": "1173 K",
+            "duration": "Not specified (implied by ΔT / rate, but not explicitly stated)",
+            "source_text": "The tube was heated up to 1423 K for 24 h, kept at the temperature for 3 h, and then slowly cooled down to 1173 K with the cooling rate of 1 K/h."
+          },
+          "soak_low": {
+            "_comment": "列出低温段保温过程的参数",
+            "temperature": "1173 K",
+            "duration": "Not specified",
+            "source_text": "The tube was heated up to 1423 K for 24 h, kept at the temperature for 3 h, and then slowly cooled down to 1173 K with the cooling rate of 1 K/h. (No explicit low-temperature dwell described.)"
+          }
+        }
+      },
+      "Step4": {
+        "Step_name": {
+          "_comment": "流程名称，固定为'Crystal Harvesting'",
+          "value": "Crystal Harvesting"
+        },
+        "Speration": {
+          "_comment": "列出晶体和助熔剂的分离方法（如有）",
+          "Method": {
+            "_comment": "分离方法",
+            "value": "Mechanical separation from flux (no centrifugation reported)",
+            "source_text": "The grown single crystals were mechanically removed from the flux."
+          },
+          "centrifugation_temperature": {
+            "_comment": "列出离心的温度条件（如有）",
+            "value": "Not specified (centrifugation not used)",
+            "source_text": "The grown single crystals were mechanically removed from the flux. (No centrifugation step is mentioned.)"
+          },
+          "further_treatment": {
+            "_comment": "晶体的进一步处理（如有）",
+            "temperature": "Not specified",
+            "duration": "Not specified",
+            "environment": "Not specified",
+            "apparatus": "Not specified",
+            "source_text": "No post-growth annealing, etching, or other further treatments of the harvested crystals are described in the text."
+          },
+          "crystal_info": {
+            "_comment": "产物晶体的尺寸、质量等信息描述",
+            "crystal_size": "Up to 5 mm × 5 mm × 0.1 mm (thin plate-shaped single crystals)",
+            "surface_quality": "Shiny facets corresponding to the tetragonal ab plane of the ThCr2Si2-type structure (space group I4/mmm).",
+            "source_text": "Using the mechanically alloyed precursors, we have grown single crystals of BaFe2(As1−xPx)2 with the sizes up to 5 mm × 5 mm × 0.1 mm.\n\nNext, we performed the flux growth using thus-obtained precursors. As a result, we have successfully grown thin-plate-shaped single crystals up to 5 mm × 5 mm × 0.1 mm.\n\nAn optical micrograph of the grown crystals for xnom = 0.015 is shown in Fig. 2(a). Shiny facet can be seen in the micrograph, corresponding to the tetragonal ab plane of the ThCr2As2 structure (space group I4/mmm) [19]."
+          }
+        }
+      }
+    },
+    "_pdf_name": "Utilization-of-mechanical-alloying-method-for-flux-growt_2016_Journal-of-Cry.pdf"
+  },
+  {
+    "entry_meta": {
+      "doi": "10.1016/j.jcrysgro.2020.125810",
+      "title": "Theoretical distributions of point-defect concentration in a Si ingot grown inside a melt using the noncontact crucible method considering the accumulation effect of diffusion flux"
+    },
+    "material": {
+      "_comment": "要生长的晶体材料名称, 如'CrGeTe3'等",
+      "value": "Si"
+    },
+    "method": {
+      "_comment": "晶体材料生长方法，如'Flux'、'Self-flux'、'Bridgeman'等",
+      "value": "Noncontact crucible (NOC) method"
+    },
+    "objective": {
+      "_comment": "基于整篇文献总结的材料制备目标，要包括晶体生长的目标性质，比如具体的元素比例、晶体结构、迁移率、热力学稳定性、压电、居里温度等",
+      "value": "通过非接触坩埚（NOC）方法在硅熔体内部的低温区域内生长大尺寸、无坩埚壁接触的应力小单晶Si锭，并建立热力学与扩散模型，定量预测锭内空位和间隙Si原子等点缺陷浓度沿生长方向的分布，特别是考虑扩散通量在移动生长界面和低温梯度条件下的累积效应及其对点缺陷对（空位–间隙原子）湮灭动力学的影响，从而寻找使空位和间隙Si原子浓度在整个锭中尽可能接近且总浓度尽可能降低的生长条件（温度梯度G和生长速率v），并分析两者浓度相等的交叉位置对G的强依赖性。",
+      "source_text": "Abstract: \"The noncontact crucible (NOC) method has a large and deep low-temperature region in the upper central part of a Si melt to grow a uniform large Si single ingot without contact with the crucible wall... To clarify the distributions of point defects, a simulation model is proposed to calculate the distribution of point defects in the NOC ingot. The effect of accumulation of diffusion fluxes on the concentrations of both vacancy and interstitial Si atom is considered for NOC growth... The concentrations of vacancy and interstitial Si atom were also calculated after the dynamic equilibrium pair-annihilation process between the diffused point defects during growth... By selecting the growth conditions, the concentrations of vacancy and interstitial Si atom were found to be very close to each other all over the ingot. The cross point where the concentrations of vacancy and interstitial Si atom were the same was found to strongly depend on G, the temperature gradient in the crystal.\"; Section 2: \"The noncontact crucible (NOC) method was proposed to grow a Si stress-less single ingot with large diameter and large volume without contact with a crucible wall [1–10].\"; Section 5 Summary: \"By selecting G and v, these concentrations were clearly shown to have suitable growth conditions in which both C_V^R(z) and C_I^R(z) became very close to each other all over the ingot and they decreased toward quite low concentrations. The real concentrations of vacancy and interstitial Si atom can be greatly changed by controlling G and v during ingot growth. The cross point where the concentrations of vacancy and interstitial Si atom were the same was found to strongly depend on G.\""
+    },
+    "Steps": {
+      "_comment": "晶体生长的流程步骤",
+      "Step1": {
+        "_comment": "原料准备的步骤",
+        "step_name": {
+          "_comment": "流程名称，固定为'Precursor Preparation'",
+          "value": "Precursor Preparation"
+        },
+        "precursors": {
+          "_comment": "依次列出所有初始原料的名称、纯度、性状和来源信息",
+          "elements": [
+            {
+              "name": "Not specified",
+              "purity": "Not specified",
+              "form": "Not specified",
+              "source": "Not specified"
+            }
+          ],
+          "molar_ratio": {
+            "_comment": "列出初始原料的摩尔配比信息",
+            "value": "Not specified"
+          },
+          "flux_info": {
+            "_comment": "列出助熔剂信息（如有）",
+            "description": "Not specified"
+          },
+          "source_text": "Throughout the article, no experimental precursor preparation details (starting material form, purity, supplier, or molar ratios) are provided. The work focuses on a theoretical/simulation model for point-defect distributions in Si ingots grown by the NOC method, rather than on a specific growth experiment."
+        },
+        "seeds": {
+          "_comment": "判断是否有加入籽晶（如有，请列出）",
+          "value": "A seed crystal is mentioned but without material, orientation or preparation details.",
+          "source_text": "Section 2: \"Nucleation occurs on the surface of the Si melt using a seed crystal, and an ingot grows inside the melt without contact with the crucible wall.\" No further specification of the seed crystal (material, size, orientation, supplier) is given."
+        }
+      },
+      "Step2": {
+        "Step_name": {
+          "_comment": "流程名称，固定为'Precursor Preparation'",
+          "value": "Loading and Sealing"
+        },
+        "loading_container": {
+          "_comment": "装填原料的容器，如'氧化铝坩埚'、'石英管'等",
+          "value": "Crucible",
+          "source_text": "Section 2: \"To realize such a uniform large Si single ingot, a large and deep low-temperature region was effectively established in the upper central part of a Si melt using an insulator plate set under the bottom of the crucible [10].\"; \"An ingot with a large diameter ratio of 0.9 was realized inside the melt, where the diameter ratio is the maximum diameter of the ingot divided by the crucible diameter [8].\""
+        },
+        "container_Size": {
+          "_comment": "列出装填原料的容器的尺寸，（如有）",
+          "value": "Not specified",
+          "source_text": "The paper mentions relative diameter ratio but not the absolute size of the crucible used in any experiment within this article: \"An ingot with a large diameter ratio of 0.9 was realized inside the melt, where the diameter ratio is the maximum diameter of the ingot divided by the crucible diameter [8]. A Si ingot with the largest diameter of 45 cm was obtained using a 50 cm diameter crucible [8].\" These specific growth details are from reference [8], not from the present work's own experimental procedure."
+        },
+        "loading_envoriment": {
+          "_comment": "装填原料的环境，如有请列出，如'手套箱'等",
+          "value": "Not specified",
+          "source_text": "No information is given on the atmosphere or environment used for loading the melt or seed (e.g., glovebox, cleanroom, gas composition). The focus is strictly on thermal and defect-kinetics modeling."
+        },
+        "sealing_details": {
+          "_comment": "描述真空密封操作",
+          "description": "Not specified",
+          "source_text": "The article does not describe any ampoule, quartz tube, or vacuum sealing procedure. NOC growth is discussed conceptually as a melt/crucible configuration with an insulator plate and a low-temperature region, not as a sealed tube process."
+        },
+        "sealing_pressure": {
+          "_comment": "列出密封的真空度（如有）",
+          "description": "Not specified",
+          "source_text": "No vacuum level, pressure, or sealing atmosphere is reported anywhere in the text."
+        }
+      },
+      "Step3": {
+        "_comment": "流程名称，固定为'Thermal Processing'",
+        "Step_name": "Thermal Processing",
+        "Furnace_type": {
+          "_comment": "列出材料生长所用的高温炉设备类型（如有），如'two zone furnace'",
+          "value": "Not specified",
+          "source_text": "The furnace is only mentioned generically via the need to design the temperature field: \"To realize such a large low-temperature region, an optimum temperature distribution must be created in the Si melt inside the hot zone by appropriately designing the furnace [10,12].\" No specific furnace type (e.g., single-zone, multi-zone, induction) is given."
+        },
+        "temperature_profile": {
+          "heating_up": {
+            "_comment": "列出升温过程的参数",
+            "rate": "Not specified",
+            "target_temp": "Not specified",
+            "duration": "Not specified",
+            "source_text": "No explicit heating ramp (rate, time) is described. The paper defines steady-state temperature profiles T(z) for modeling defect distributions, not a full time-dependent heating schedule."
+          },
+          "soak_high": {
+            "_comment": "列出高温段保温过程的参数",
+            "temperature": "Not specified",
+            "duration": "Not specified",
+            "source_text": "The only specific temperature repeatedly referenced is the melting point of Si: \"the melt temperature is kept lower than the melting point of Si (Mp = 1414 °C) [1–10].\" and in Kelvin \"Tm (=1687 K) is the melting point of Si\". However, detailed soak temperatures and times for an actual run are not given."
+          },
+          "cooling_down": {
+            "_comment": "列出降温过程的参数",
+            "rate": "Not specified",
+            "target_temp": "Not specified",
+            "duration": "Not specified",
+            "source_text": "Cooling is treated parametrically via the temperature gradient G and cooling rate v(cool), but no explicit cooling rate in °C/h or total cooling duration is reported. Eg. Eq. (38): \"v = v(cool) / G(melt)\" and discussion: \"As the temperature gradient in the crystal G (K/cm) becomes larger, the temperature gradient in the melt also becomes larger and the growth rate becomes smaller for the same cooling rate.\""
+          },
+          "soak_low": {
+            "_comment": "列出低温段保温过程的参数",
+            "temperature": "Not specified",
+            "duration": "Not specified",
+            "source_text": "No low-temperature annealing or soak step is described. The model mainly considers temperatures above about 1250 °C where point-defect pair annihilation is active."
+          }
+        }
+      },
+      "Step4": {
+        "Step_name": {
+          "_comment": "流程名称，固定为'Crystal Harvesting'",
+          "value": "Crystal Harvesting"
+        },
+        "Speration": {
+          "_comment": "列出晶体和助熔剂的分离方法（如有）",
+          "Method": {
+            "_comment": "分离方法",
+            "value": "Not specified",
+            "source_text": "In the NOC method, the ingot grows inside the melt, but the article does not describe any specific mechanical or chemical separation step from the melt (such as decanting, tilting, or centrifugation)."
+          },
+          "centrifugation_temperature": {
+            "_comment": "列出离心的温度条件（如有）",
+            "value": "Not specified",
+            "source_text": "No centrifugation process is described anywhere in the paper."
+          },
+          "further_treatment": {
+            "_comment": "晶体的进一步处理（如有）",
+            "temperature": "Not specified",
+            "duration": "Not specified",
+            "environment": "Not specified",
+            "apparatus": "Not specified",
+            "source_text": "Post-growth treatments (annealing, quenching, surface treatment, slicing, etc.) are not discussed; the work focuses on in-growth defect evolution under high temperature rather than ex-situ processing."
+          },
+          "crystal_info": {
+            "_comment": "产物晶体的尺寸、质量等信息描述",
+            "crystal_size": "Not specified for new experiments in this paper; previously reported NOC results include: \"A Si ingot with the largest diameter of 45 cm was obtained using a 50 cm diameter crucible [8].\"",
+            "surface_quality": "Not specified",
+            "source_text": "Section 2: \"An ingot with a large diameter ratio of 0.9 was realized inside the melt, where the diameter ratio is the maximum diameter of the ingot divided by the crucible diameter [8]. A Si ingot with the largest diameter of 45 cm was obtained using a 50 cm diameter crucible [8].\" These data are cited from earlier NOC work, not from experimental growth carried out in this theoretical study. Surface quality or mass/yield are not described."
+          }
+        }
+      }
+    },
+    "_pdf_name": "Theoretical-distributions-of-point-defect-concentration-in-a-S_2020_Journal-.pdf"
+  }
+]

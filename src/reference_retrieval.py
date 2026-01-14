@@ -7,7 +7,7 @@ import statistics
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-DB_PATH = "database_ready_for_rag.jsonl" #TODO: Field设计，需求强相关，hardcode
+DB_PATH = "data/rcmnd_database/reference_database_ready_for_rag.jsonl" #NOTE: Field设计，需求强相关，hardcode
 
 # Field aliases (use unicode escapes to keep the source mostly ASCII)
 PRODUCT_KEYS = ["\u4ea7\u7269"]
@@ -37,7 +37,7 @@ def load_corpus(path: str = DB_PATH) -> List[Record]:
     with open(path, encoding="utf-8") as f:
         for line in f:
             obj = json.loads(line)
-            meta = build_meta(obj)
+            meta = build_meta(obj) # 一条rcmnd_json变成：meta、raw、embedding
             embedding = obj.get("embedding")
             raw = {
                 k: v
@@ -50,6 +50,7 @@ def load_corpus(path: str = DB_PATH) -> List[Record]:
     return records
 
 
+#NOTE：如果要做扩展，这一整个需要依据新的meta字段重新编写
 def build_meta(source: Dict[str, Any]) -> Dict[str, Any]:
     """Normalize meta info, filling gaps from raw text when possible."""
     meta: Dict[str, Any] = dict(source.get("_meta_info") or {})
@@ -193,6 +194,9 @@ def cosine_similarity(a: List[float], b: List[float]) -> float:
 def vector_rank(
     records: List[Record], query_embedding: Optional[List[float]], top_k: int = 50
 ) -> List[Tuple[Record, float]]:
+    """
+    向量召回：计算query_embedding和每条record的embedding的余弦相似度，并返回相似度最高的top_k条记录
+    """
     scored: List[Tuple[Record, float]] = []
     for rec in records:
         sim = cosine_similarity(query_embedding, rec.embedding) if query_embedding else 0.0
@@ -223,6 +227,7 @@ def score_record(
 ) -> float:
     score = base_sim
     meta = rec.meta
+    # 从meta或raw中获取和filters相关字段，人为赋予score
     thickness_min = numerical_filters.get("thickness_min")
     if thickness_min is not None:
         th = meta.get("num_thickness_nm")
@@ -253,18 +258,22 @@ def fusion_rank(
     pool_size: int = 50,
     top_k: int = 10,
 ) -> List[Tuple[Record, float]]:
+    # 1. 向量召回与排序：计算query_embedding和每条record的embedding的余弦相似度，返回按相似度排序的top_k条记录
     pool = vector_rank(records, query_embedding, top_k=pool_size)
-    product_name = (intent_filters.get("hard") or {}).get("产物") or intent_filters.get(
-        "hard", {}
-    ).get("product")
+
+    # 2. hard字段过滤：根据用户意图中的产物过滤，只保留符合用户意图的记录
+    # NOTE：如要扩展换材料，这个字段需要修改
+    product_name = (intent_filters.get("hard") or {}).get("产物") or intent_filters.get("hard", {}).get("product")
     pool = filter_by_product(pool, product_name)
 
+    # 3. soft字段过滤：根据用户意图中的数值和文本，计算score。大概逻辑是：如果在用户意图值里，则+score。
     numerical_filters = intent_filters.get("soft_numerical") or {}
     text_filters = intent_filters.get("soft_text") or {}
 
     rescored: List[Tuple[Record, float]] = []
     for rec, base_sim in pool:
-        final_score = score_record(rec, base_sim, numerical_filters, text_filters)
+        final_score = score_record(rec, base_sim, numerical_filters, text_filters) 
+        # NOTE: 重点在于编写代码、人工规则的手动过滤。因为：base_sim 是余弦相似度（-1.0~1.0），score 都是整数整数的加。
         rescored.append((rec, final_score))
     rescored.sort(key=lambda item: item[1], reverse=True)
     return rescored[:top_k]
@@ -304,7 +313,7 @@ def evidence_from_records(records: List[Record]) -> List[Dict[str, Any]]:
     evidence: List[Dict[str, Any]] = []
     for rec in records:
         evidence.append(
-            { #TODO: evidence，根据需求hardcode
+            { #NOTE: evidence，根据需求hardcode。这里也是需要根据新的meta、raw字段重新编写的。
                 "id": rec.id,
                 "原始膜厚": first_field(rec.raw, THICKNESS_KEYS),
                 "原始时间": first_field(rec.raw, TIME_KEYS),

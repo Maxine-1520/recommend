@@ -20,7 +20,7 @@ LLM_MODEL = "Qwen/Qwen3-Next-80B-A3B-Thinking"
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 logger = logging.getLogger(__name__)
 
-def  get_embedding(text):
+def get_embedding(text):
     """
     [Embedding] 输入文本，返回向量 (List[float])
     """
@@ -35,7 +35,7 @@ def  get_embedding(text):
             input=[text],
             model=EMBEDDING_MODEL,
             encoding_format="float"
-        )
+        ) # 获取embedding的方式
         return response.data[0].embedding
     except Exception as e:
         print(f"Embedding API Error: {e}")
@@ -60,7 +60,7 @@ def get_chat_response(prompt, system_prompt="你是一个有用的助手。", te
             model=LLM_MODEL,
             messages=messages,
             temperature=temperature,
-            max_tokens=4096, # 最大输出长度
+            max_tokens=8192, # 最大输出长度 # NOTE: 如果设置成和thinking_budget一样，则如思考过长（出bug了），就不会有content
             
             # SiliconFlow 特有参数需要通过 extra_body 传入
             extra_body={
