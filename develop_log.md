@@ -67,7 +67,7 @@
 ##### 详细确认
 1. 数据准备相关问题：
    1. 编写独立的预处理脚本，将 obj_flux_9.json 转换为 database_ready_for_rag.jsonl（参见`database_ready_for_rag_模板.jsonl`），并完成 embedding（参考已有代码的实现对 objective 做embed，可直接复用）。
-   2. database_ready_for_rag.jsonl 的最终格式：每条记录包含 objective（用于 embedding）、23 个推荐字段（扁平化）、以及 embedding 字段
+   2. database_ready_for_rag.jsonl 的最终格式：每条记录包含 objective（用于 embedding）、record字段（扁平化）、以及 embedding 字段
    3. 抽取记录和推荐字段映射关系说明：抽取记录和推荐字段是分开的，不是一一对应的。推荐字段是需要 LLM 基于已有信息做推理出来的，不是直接从推荐字段里对应出去的。参考`src/reference_tuijian_api.py`里的build_reasoning_prompt函数。
 2. 意图解析相关问题：意图解析 prompt里明确列出所有可解析字段。
 3. 字段缺失处理：如果抽取记录中某些字段缺失（如 "Not specified"），`load_corpus`里将对应字段内容记为空（转换为空字符串 ""），应该一般是soft_filter对应的record字段会为空，做`fusion_rank`时跳过，不加分即可。

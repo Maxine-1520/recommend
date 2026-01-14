@@ -1,4 +1,8 @@
 {
+  "entry_meta": {
+    "doi": "论文 DOI，用于唯一标识样本，如 10.1016/j.jcrysgro.2020.125723",
+    "title": "论文标题全文"
+  },
   "material": {
     "_comment": "要生长的晶体材料名称, 如'CrGeTe3'等",
     "value": "CrSiTe3"
@@ -6,6 +10,10 @@
   "method": {
     "_comment": "晶体材料生长方法，如'Flux'、'Self-flux'、'Bridgeman'等",
     "value": "Flux"
+  },
+  "objective": {
+    "_comment": "基于整篇文献总结的材料制备目标，要包括晶体生长的目标性质，比如具体的元素比例、晶体结构、迁移率、热力学稳定性、压电、居里温度等",
+    "value": "用高压把原本'软'的二维铁磁体CrSiTe3压成'硬'铁磁体，同时把居里温度从33K提高到138 K。"
   },
   "Steps": {
     "_comment": "晶体生长的流程步骤",
