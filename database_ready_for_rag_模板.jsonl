@@ -1,0 +1,12 @@
+{"doi": "10.1002_pssa.201900360", 
+"id": 1, 
+"产物": "#NOTE: 从obj_flux_9.json的\"material\"字段来",
+"生长方法": "#NOTE: 从obj_flux_9.json的\"method\"字段来",
+"目的": "#NOTE: 从obj_flux_9.json的\"objective\"字段来",
+"原料": "#NOTE: 从obj_flux_9.json的\"precursors\"字段里的\"elements\"字段来，注意元素名称、纯度、性状和来源信息都要列出来",
+"原料摩尔比": "#NOTE: 从obj_flux_9.json的\"precursors\"字段里的\"molar_ratio\"字段来",
+"助熔剂": "#NOTE: 从obj_flux_9.json的\"precursors\"字段里的\"flux_info\"字段来",
+"籽晶": "#NOTE: 从obj_flux_9.json的\"precursors\"字段里的\"seeds\"字段来",
+"容器": "#NOTE: 从obj_flux_9.json的\"precursors\"字段里的\"container\"字段来",
+... #NOTE: 根据obj_flux_9.json的结构，补充其他字段。obj_flux_9.json里每个带"_comment"的字段都放进来。
+"embedding": ["...embedding..."]}

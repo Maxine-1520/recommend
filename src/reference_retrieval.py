@@ -37,7 +37,7 @@ def load_corpus(path: str = DB_PATH) -> List[Record]:
     with open(path, encoding="utf-8") as f:
         for line in f:
             obj = json.loads(line)
-            meta = build_meta(obj) # 一条rcmnd_json变成：meta、raw、embedding
+            meta = build_meta(obj) # NOTE：一条rcmnd_json变成：meta、raw、embedding
             embedding = obj.get("embedding")
             raw = {
                 k: v
