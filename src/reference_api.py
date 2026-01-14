@@ -41,7 +41,7 @@ def get_embedding(text):
         print(f"Embedding API Error: {e}")
         return None
 
-def get_chat_response(prompt, system_prompt="你是一个有用的助手。", temperature=0.7):
+def get_chat_response(prompt, system_prompt="你是一个有用的助手。", temperature=0.7, think_budget=4096, max_tokens=8192):
     """
     [LLM] 输入提示词，返回模型回复文本
     
@@ -60,12 +60,12 @@ def get_chat_response(prompt, system_prompt="你是一个有用的助手。", te
             model=LLM_MODEL,
             messages=messages,
             temperature=temperature,
-            max_tokens=8192, # 最大输出长度 # NOTE: 如果设置成和thinking_budget一样，则如思考过长（出bug了），就不会有content
+            max_tokens=max_tokens, # 最大输出长度 # NOTE: 如果设置成和thinking_budget一样，则如思考过长（出bug了），就不会有content
             
             # SiliconFlow 特有参数需要通过 extra_body 传入
             extra_body={
                 "enable_thinking": True,   # 启用思考模式
-                "thinking_budget": 4096,   # 思考预算 token 数
+                "thinking_budget": think_budget,   # 思考预算 token 数
                 "min_p": 0.05              # Qwen系列推荐参数
             }
         )
